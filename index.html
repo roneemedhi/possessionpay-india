@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PossessionPay India, RERA delay interest for a late flat</title>
+<meta name="description" content="Free, private, on-device estimate of RERA Section 18 delay interest in India: stay versus withdraw, payment by payment, rent and pre-EMI carrying cost, plus a builder letter.">
+<meta property="og:title" content="PossessionPay India">
+<meta property="og:description" content="Builder late? See the delay interest Section 18 may owe you, in rupees. Free, no upload, no account.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='28' y='8' width='44' height='84' rx='6' fill='%23122a3a'/%3E%3Crect x='38' y='20' width='10' height='10' fill='%23ffb454'/%3E%3Crect x='54' y='20' width='10' height='10' fill='%237ee0c3'/%3E%3Crect x='38' y='42' width='10' height='10' fill='%23ff7a66'/%3E%3Crect x='54' y='42' width='10' height='10' fill='%23ffb454'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/styles.css">
+<script src="https://auth.productbyronee.me/admin-check.js" defer></script>
+</head>
+<body>
+<header class="navpill">
+  <a class="brand" href="#top" aria-label="PossessionPay India home"><span class="brandmark" aria-hidden="true"></span>PossessionPay&nbsp;India</a>
+  <nav aria-label="Sections">
+    <a href="#check" data-i18n="navCheck">Check</a>
+    <a href="#how" data-i18n="navHow">How it works</a>
+    <a href="#letter" data-i18n="navLetter">Builder letter</a>
+  </nav>
+  <div class="navtools">
+    <button id="langToggle" class="chip" type="button" aria-label="Switch language">हिन्दी</button>
+    <button id="themeToggle" class="chip" type="button" aria-label="Toggle dark or light theme">☾</button>
+    <a class="cta small" href="#check" data-i18n="navCta">Check mine, free</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="eyebrow">India · homebuyers · RERA Section 18</p>
+      <h1 data-i18n="h1">Builder late? The delay has a price.</h1>
+      <p class="lede" data-i18n="lede">If possession is past the date in your agreement, Section 18 gives you two routes, interest for every month of delay if you stay, or a refund with interest if you withdraw. See both in rupees, payment by payment. Nothing is uploaded.</p>
+      <div class="hero-actions">
+        <a class="cta" href="#check" data-i18n="heroCta">Start the free check</a>
+        <button id="sampleTop" class="ghost" type="button" data-i18n="sample">Try sample data</button>
+      </div>
+      <ul class="trust">
+        <li data-i18n="trust1">On-device only, no account</li>
+        <li data-i18n="trust2">State rate presets, editable MCLR</li>
+        <li data-i18n="trust3">English and Hindi</li>
+      </ul>
+    </div>
+    <div class="stage-wrap">
+      <canvas id="stage" width="720" height="560" aria-label="Interactive 3D residential tower. Drag to rotate, lit floors grow with your delay."></canvas>
+      <p class="stage-hint" data-i18n="dragHint">Drag the tower. Floors light up as the delay grows.</p>
+      <div class="score-card" role="status" aria-live="polite">
+        <span data-i18n="stayLabel">Delay interest if you stay</span>
+        <strong id="heroAmount">₹0</strong>
+        <span id="heroMeta" class="risk">Enter your dates to begin</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="check" class="panel">
+    <h2 data-i18n="checkH">1 · Your flat and payments</h2>
+    <p class="muted" data-i18n="checkP">Use the possession date in your agreement for sale, including any grace period written into it. Add each payment with its date, interest follows the money.</p>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend data-i18n="datesLegend">State, dates and rate</legend>
+        <div class="grid">
+          <label><span data-i18n="state">State RERA</span>
+            <select id="state">
+              <option value="karnataka">Karnataka (K-RERA), MCLR + 2%</option>
+              <option value="maharashtra">Maharashtra (MahaRERA), MCLR + 2%</option>
+              <option value="uttarpradesh">Uttar Pradesh (UP-RERA), MCLR + 1%</option>
+              <option value="haryana">Haryana (HRERA), MCLR + 2%</option>
+              <option value="delhi">Delhi (RERA Delhi), MCLR + 2%</option>
+              <option value="other">Other state, check your rules</option>
+            </select></label>
+          <label><span data-i18n="mclr">SBI highest MCLR (%)</span><input type="number" id="mclr" min="0" step="0.01" inputmode="decimal" value="8.95"></label>
+          <label><span data-i18n="promised">Promised possession date</span><input type="date" id="promised"></label>
+          <label><span data-i18n="actual">Actual or expected possession / refund date</span><input type="date" id="actual"></label>
+          <label><span data-i18n="rent">Rent you pay while waiting (₹/month)</span><input type="number" id="rent" min="0" step="1" inputmode="decimal" placeholder="25000"></label>
+          <label><span data-i18n="preEmi">Pre-EMI interest (₹/month)</span><input type="number" id="preEmi" min="0" step="1" inputmode="decimal" placeholder="18000"></label>
+        </div>
+        <p class="muted" data-i18n="mclrNote">Default MCLR is the SBI highest MCLR reported from 15 October 2026. It changes, verify the current rate and your state spread before you file.</p>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="payLegend">Payments to the builder</legend>
+        <div id="tranches"></div>
+        <button id="addTranche" class="ghost" type="button" data-i18n="addPay">+ Add a payment</button>
+      </fieldset>
+      <div class="form-actions">
+        <button class="cta" type="submit" data-i18n="runCheck">Run the check</button>
+        <button id="sample" class="ghost" type="button" data-i18n="sample">Try sample data</button>
+        <button id="clear" class="ghost danger" type="button" data-i18n="clear">Clear</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="results" class="panel" aria-live="polite">
+    <h2 data-i18n="resultsH">2 · Stay or withdraw</h2>
+    <div id="cards" class="deadlines"></div>
+    <div id="findings" class="findings"><p class="muted" data-i18n="noResults">Run the check and both routes will appear here with the rate, the delay and the filing fee.</p></div>
+    <div class="evidence">
+      <h3 data-i18n="evidenceH">Evidence to keep</h3>
+      <ul>
+        <li data-i18n="ev1">Agreement for sale with the possession date and grace period</li>
+        <li data-i18n="ev2">Payment receipts and bank statements for every tranche</li>
+        <li data-i18n="ev3">Project RERA registration page and any extension orders</li>
+        <li data-i18n="ev4">Builder emails promising new dates, rent agreement, loan statement</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" class="panel narrative">
+    <h2 data-i18n="howH">How the estimate works</h2>
+    <ol class="path">
+      <li><strong data-i18n="step1T">Two routes, one section</strong><span data-i18n="step1">Section 18(1): withdraw and claim a refund with interest, or stay and claim interest for every month of delay until possession is handed over.</span></li>
+      <li><strong data-i18n="step2T">The rate is prescribed</strong><span data-i18n="step2">Most states prescribe SBI highest MCLR plus 2 percent, Uttar Pradesh applies plus 1 percent. The builder does not choose the rate, and a higher rate in your agreement can matter, take advice.</span></li>
+      <li><strong data-i18n="step3T">Interest follows each payment</strong><span data-i18n="step3">A tranche paid after the promised date only earns delay interest from when you paid it. One lump sum on the total overstates the claim, so this tool counts payment by payment.</span></li>
+      <li><strong data-i18n="step4T">Then the real cost of waiting</strong><span data-i18n="step4">Rent plus pre-EMI interest over the delay often eats the interest. The net figure tells you whether staying still pays.</span></li>
+    </ol>
+    <p class="muted" data-i18n="disclaimer">General information, not legal advice. Extensions, force majeure clauses, occupancy certificate offers and your own payment defaults can change the period an authority allows. Confirm the rate, form and fee on your state RERA portal, and take a lawyer for large or contested claims.</p>
+  </section>
+
+  <section id="letter" class="panel">
+    <h2 data-i18n="letterH">3 · Your letter to the builder</h2>
+    <p class="muted" data-i18n="letterP">A plain first letter citing Section 18 and your numbers. Edit before sending, keep proof of delivery, and give a clear reply date.</p>
+    <textarea id="letterText" rows="16" aria-label="Builder letter text"></textarea>
+    <div class="form-actions">
+      <button id="copyLetter" class="cta" type="button" data-i18n="copy">Copy letter</button>
+      <button id="downloadLetter" class="ghost" type="button" data-i18n="download">Download .txt</button>
+      <span id="copyStatus" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>© Ronee Medhi · <a href="https://productbyronee.me/">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/">LinkedIn</a></p>
+</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

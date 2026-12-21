@@ -1,0 +1,6 @@
+{
+  "app": "possessionpay-india",
+  "liveUrl": "https://possessionpay.productbyronee.me",
+  "payments": false,
+  "adminCheck": "https://auth.productbyronee.me/admin-check.js"
+}

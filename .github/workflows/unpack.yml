@@ -1,0 +1,29 @@
+name: unpack
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import zipfile,os,shutil,pathlib
+          z=zipfile.ZipFile('possessionpay-india.zip')
+          print(z.namelist())
+          z.extractall('_tmp')
+          entries=list(pathlib.Path('_tmp').iterdir())
+          src=entries[0] if len(entries)==1 and entries[0].is_dir() else pathlib.Path('_tmp')
+          for p in list(src.iterdir()):
+              dest=pathlib.Path(p.name)
+              if dest.exists():
+                  shutil.rmtree(dest) if dest.is_dir() else dest.unlink()
+              shutil.move(str(p),str(dest))
+          shutil.rmtree('_tmp',ignore_errors=True)
+          os.remove('possessionpay-india.zip')
+          PY
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Unpack PossessionPay source at repository root"
+          git push

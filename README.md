@@ -2,13 +2,8 @@
 
 Free, private, on-device estimate of RERA Section 18 delay interest for homebuyers in India. Enter the promised possession date and each payment with its date, see delay interest if you stay in the project versus refund with interest if you withdraw, the rent plus pre-EMI cost of waiting, and generate a plain first letter to the builder.
 
-## Live Production App
-
-https://possessionpay.productbyronee.me
-
-## Full Executive Portfolio
-
-https://productbyronee.me
+🚀 **Live Interactive Demo:** [Launch App](https://possessionpay.productbyronee.me/)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## What it checks
 

@@ -9,6 +9,8 @@ Free, on-device estimate of RERA Section 18 delay interest for homebuyers in Ind
 
 ![PossessionPay India home screen, Builder late, The delay has a price, with the residential tower illustration](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Who it is for
 
 Homebuyers in India whose builder is late, deciding whether to stay or withdraw.

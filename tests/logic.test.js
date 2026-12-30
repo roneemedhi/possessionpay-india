@@ -38,3 +38,10 @@ test('carrying cost and monthly interest', () => {
 test('inr formats Indian grouping', () => {
   assert.equal(inr(1234567), '₹12,34,567');
 });
+
+import { readFileSync } from 'node:fs';
+test('theme contrast overrides and aria-pressed present', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.ok(html.includes('id="theme-a11y-fix"'));
+  assert.ok(html.includes('aria-pressed'));
+});

@@ -9,13 +9,10 @@
 <meta property="og:description" content="Builder late? See the delay interest Section 18 may owe you, in rupees. Free, no upload, no account.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='28' y='8' width='44' height='84' rx='6' fill='%23122a3a'/%3E%3Crect x='38' y='20' width='10' height='10' fill='%23ffb454'/%3E%3Crect x='54' y='20' width='10' height='10' fill='%237ee0c3'/%3E%3Crect x='38' y='42' width='10' height='10' fill='%23ff7a66'/%3E%3Crect x='54' y='42' width='10' height='10' fill='%23ffb454'/%3E%3C/svg%3E">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="src/styles.css">
 <script src="https://auth.productbyronee.me/admin-check.js" defer></script>
 
-<style id="theme-a11y-fix">/* Theme contrast fixes, 30 Dec 2026 */input::placeholder,textarea::placeholder{color:var(--muted,var(--mut,#5b6478));opacity:1}
-.ghost.danger{color:#b93a2a}
-[data-theme="dark"] .ghost.danger{color:#ff9d8a}
-</style>
 </head>
 <body>
 <header class="navpill">
@@ -27,7 +24,7 @@
   </nav>
   <div class="navtools">
     <button id="langToggle" class="chip" type="button" aria-label="Switch language">हिन्दी</button>
-    <button id="themeToggle" class="chip" type="button" aria-label="Toggle dark or light theme">☾</button>
+    <button id="themeToggle" class="chip theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Dark</button>
     <a class="cta small" href="#check" data-i18n="navCta">Check mine, free</a>
   </div>
 </header>
@@ -74,13 +71,13 @@
               <option value="delhi">Delhi (RERA Delhi), MCLR + 2%</option>
               <option value="other">Other state, check your rules</option>
             </select></label>
-          <label><span data-i18n="mclr">SBI highest MCLR (%)</span><input type="number" id="mclr" min="0" step="0.01" inputmode="decimal" value="8.95"></label>
+          <label><span data-i18n="mclr">SBI highest MCLR (%)</span><input type="number" id="mclr" min="0" max="30" step="0.01" inputmode="decimal" value="8.95"></label>
           <label><span data-i18n="promised">Promised possession date</span><input type="date" id="promised"></label>
           <label><span data-i18n="actual">Actual or expected possession / refund date</span><input type="date" id="actual"></label>
-          <label><span data-i18n="rent">Rent you pay while waiting (₹/month)</span><input type="number" id="rent" min="0" step="1" inputmode="decimal" placeholder="25000"></label>
-          <label><span data-i18n="preEmi">Pre-EMI interest (₹/month)</span><input type="number" id="preEmi" min="0" step="1" inputmode="decimal" placeholder="18000"></label>
+          <label><span data-i18n="rent">Rent you pay while waiting (₹/month)</span><input type="number" id="rent" min="0" max="1000000" step="1" inputmode="decimal" placeholder="25000"></label>
+          <label><span data-i18n="preEmi">Pre-EMI interest (₹/month)</span><input type="number" id="preEmi" min="0" max="1000000" step="1" inputmode="decimal" placeholder="18000"></label>
         </div>
-        <p class="muted" data-i18n="mclrNote">Default MCLR is the SBI highest MCLR reported from 15 October 2026. It changes, verify the current rate and your state spread before you file.</p>
+        <p class="muted" data-i18n="mclrNote">Default MCLR is the SBI highest MCLR reported from 15 October 2026. It changes, verify the current rate and your state spread before you file. Rent and pre-EMI are limited to 0 to 10,00,000 a month and MCLR to 0 to 30 percent in this estimate, anything outside is limited to that range. No payment is taken here, this is an estimate only.</p>
       </fieldset>
       <fieldset>
         <legend data-i18n="payLegend">Payments to the builder</legend>
@@ -137,32 +134,5 @@
 </footer>
 <script type="module" src="src/app.js"></script>
 
-<script>
-/* Theme toggle accessibility: expose pressed state (pressed = dark theme active). */
-(function(){
-  var btn=null,tries=0;
-  var timer=setInterval(function(){
-    btn=document.querySelector('#themeBtn,#themeToggle,#theme,.themeBtn,.rail-theme,[aria-label*="theme" i]');
-    if(btn||++tries>40){clearInterval(timer);if(btn)init();}
-  },250);
-  function init(){
-  function isDark(){
-    var h=document.documentElement;
-    if(h.getAttribute('data-theme'))return h.getAttribute('data-theme')==='dark';
-    if(document.body.classList.contains('dark'))return true;
-    if(document.body.classList.contains('light'))return false;
-    var m=getComputedStyle(document.body).backgroundColor.match(/\d+/g);
-    if(!m)return false;
-    var lum=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255;
-    return lum<0.35;
-  }
-  function sync(){var b=document.querySelector('#themeBtn,#themeToggle,#theme,.themeBtn,.rail-theme,[aria-label*="theme" i]')||btn;if(b)b.setAttribute('aria-pressed',isDark()?'true':'false');}
-  sync();
-  btn.addEventListener('click',function(){setTimeout(sync,60);});
-  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
-  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','data-theme']});
-  }
-})();
-</script>
 </body>
 </html>

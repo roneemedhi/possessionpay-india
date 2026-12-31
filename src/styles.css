@@ -1,4 +1,4 @@
-:root{--bg:#f4efe6;--surface:#fffaf0;--ink:#122a3a;--muted:#5b6b72;--accent:#0e7c66;--accent2:#ffb454;--danger:#d94f3d;--line:#e2d7c4;--shadow:0 24px 60px rgba(18,42,58,.16)}
+:root{--bg:#f4efe6;--surface:#fffaf0;--ink:#122a3a;--muted:#5b6b72;--accent:#0e7c66;--accent2:#ffb454;--danger:#b93a2a;--line:#e2d7c4;--shadow:0 24px 60px rgba(18,42,58,.16)}
 html[data-theme=dark]{--bg:#0c1a24;--surface:#122a3a;--ink:#f4efe6;--muted:#a9bcc4;--accent:#2fd4ae;--accent2:#ffb454;--danger:#ff7a66;--line:#27455a;--shadow:0 24px 60px rgba(0,0,0,.45)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(1100px 520px at 85% -5%,rgba(255,180,84,.35),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(14,124,102,.22),transparent 55%),var(--bg);color:var(--ink);font-size:1.125rem;line-height:1.55}
@@ -62,3 +62,19 @@ footer a{color:var(--ink);font-weight:700}
 
 section[id],main[id]{scroll-margin-top:112px}
 #themeToggle{font-size:1.15rem;line-height:1;min-width:48px}
+
+/* Batch 6 UI/UX audit, 31 Dec 2026 */
+:root{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+.ghost.danger{color:#b93a2a}html[data-theme="dark"] .ghost.danger{color:#ff9d8a}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.deadlines{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.navpill nav a,.brand,footer a{display:inline-flex;align-items:center;min-height:48px}
+.chip,.ghost{min-height:48px}
+.cta:hover{background:var(--accent);color:#ffffff}
+html[data-theme="dark"] .cta:hover{color:#06231c}
+.eyebrow{color:#0a6650}html[data-theme="dark"] .eyebrow{color:#2fd4ae}
+.score-card strong{color:#0a6650}html[data-theme="dark"] .score-card strong{color:#2fd4ae}
+.finding .amt,.deadline strong{overflow-wrap:anywhere}
+.hero-copy,.stage-wrap,.panel,.deadline,.finding{min-width:0}
+@media(max-width:520px){.chip{padding:8px 11px;min-height:48px}.navpill{border-radius:24px;flex-wrap:wrap}.brand{white-space:normal}}

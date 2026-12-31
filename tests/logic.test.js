@@ -40,8 +40,9 @@ test('inr formats Indian grouping', () => {
 });
 
 import { readFileSync } from 'node:fs';
-test('theme contrast overrides and aria-pressed present', () => {
+test('external pre-paint theme and aria-pressed present, no inline script or style', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.ok(html.includes('id="theme-a11y-fix"'));
+  assert.ok(html.includes('<script src="theme.js"></script>'));
   assert.ok(html.includes('aria-pressed'));
+  assert.ok(!/<style[\s>]/.test(html));
 });

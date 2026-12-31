@@ -12,7 +12,7 @@ const T = {
 
 function addTranche(data = {}) {
   const row = document.createElement('div'); row.className = 'item-row tranche-row';
-  row.innerHTML = `<label>${T[lang].amt}<input class="t-amount" type="number" min="0" step="1" inputmode="decimal" placeholder="1500000"></label>
+  row.innerHTML = `<label>${T[lang].amt}<input class="t-amount" type="number" min="0" max="100000000" step="1" inputmode="decimal" placeholder="1500000"></label>
   <label>${T[lang].date}<input class="t-date" type="date"></label>
   <button type="button" class="ghost t-remove">${T[lang].remove}</button>`;
   row.querySelector('.t-amount').value = data.amount ?? '';
@@ -46,7 +46,7 @@ function render(input, r) {
     $('findings').innerHTML = [
       [t.paid, inr(r.totalPaid)], [`${t.delay}`, `${r.delayMonths} ${t.months} (${r.delayDays} days)`],
       [t.rate, `${r.rate.toFixed(2)}% (MCLR + ${r.spread}%)`], [t.fee, inr(r.fee)],
-    ].map(([k, v]) => `<article class="finding"><div><strong>${k}</strong></div><span class="amt">${v}</span></article>`).join('');
+    ].map(([k, v]) => `<article class="finding"><div><strong>${k}</strong></div><span class="amt">${v}</span></article>`).join('') + (r.notes && r.notes.length ? `<p class="muted">${r.notes.join(' ')}</p>` : '');
   }
   $('letterText').value = letter(input, r);
 }
@@ -60,8 +60,9 @@ function applyLang() {
   run();
 }
 $('langToggle').addEventListener('click', () => { lang = lang === 'en' ? 'hi' : 'en'; localStorage.setItem('pp-lang', lang); applyLang(); });
-$('themeToggle').addEventListener('click', () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('pp-theme', d.dataset.theme); });
-if (localStorage.getItem('pp-theme')) document.documentElement.dataset.theme = localStorage.getItem('pp-theme');
+function syncTheme() { const dark = document.documentElement.dataset.theme === 'dark'; const b = $('themeToggle'); b.textContent = dark ? 'Light' : 'Dark'; b.setAttribute('aria-pressed', String(dark)); b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme'); }
+$('themeToggle').addEventListener('click', () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; d.style.colorScheme = d.dataset.theme; try { localStorage.setItem('possessionpay-india:theme', d.dataset.theme); localStorage.setItem('pp-theme', d.dataset.theme); } catch (e) {} syncTheme(); });
+syncTheme();
 $('addTranche').addEventListener('click', () => addTranche());
 $('form').addEventListener('submit', e => { e.preventDefault(); run(); $('results').scrollIntoView({ behavior: 'smooth' }); });
 $('form').addEventListener('input', run);
@@ -80,7 +81,7 @@ $('copyLetter').addEventListener('click', async () => { let ok = false; try { if
 $('downloadLetter').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('letterText').value], { type: 'text/plain' })); a.download = 'rera-delay-letter.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });
 try {
   const s = JSON.parse(localStorage.getItem('pp-input') || 'null');
-  if (s) { $('state').value = s.state || 'karnataka'; $('mclr').value = s.mclr || '8.95'; $('promised').value = s.promised || ''; $('actual').value = s.actual || ''; $('rent').value = s.rent || ''; $('preEmi').value = s.preEmi || ''; (s.tranches || []).forEach(addTranche); }
+  if (s) { $('state').value = s.state || 'karnataka'; $('mclr').value = s.mclr || '8.95'; $('promised').value = s.promised || ''; $('actual').value = s.actual || ''; $('rent').value = s.rent || ''; $('preEmi').value = s.preEmi || ''; (Array.isArray(s.tranches) ? s.tranches.slice(0, 50) : []).forEach(addTranche); }
 } catch {}
 if (!document.querySelector('.tranche-row')) addTranche();
 applyLang();

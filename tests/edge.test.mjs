@@ -1,0 +1,20 @@
+import assert from "node:assert";
+import { computeClaim, clampNumber, inr } from "../src/logic.js";
+assert.equal(clampNumber(2000000), 1000000);
+assert.equal(clampNumber(-50), 0);
+assert.equal(clampNumber("nope"), 0);
+assert.equal(clampNumber(Infinity), 0);
+const base = { state: "karnataka", promised: "2024-12-31", actual: "2026-12-31",
+  tranches: [{ amount: 4000000, date: "2023-06-01" }] };
+const wild = computeClaim({ ...base, mclr: 9999, rent: 2000000, preEmi: -50 });
+assert.equal(wild.mclrUsed, 30);
+assert.equal(wild.rentUsed, 1000000);
+assert.equal(wild.preEmiUsed, 0);
+assert.ok(wild.notes.length >= 2, "limits explained, not silent");
+for (const v of [wild.stayInterest, wild.withdrawTotal, wild.carrying, wild.netStay]) assert.ok(Number.isFinite(v));
+const junk = computeClaim({ promised: "junk", actual: "", tranches: "nope", mclr: "x", rent: NaN, preEmi: Infinity });
+assert.equal(junk.hasDelay, false);
+assert.ok(Number.isFinite(junk.stayInterest) && Number.isFinite(junk.carrying));
+assert.equal(inr(NaN), "₹0");
+assert.equal(inr(Infinity), "₹0");
+console.log("possessionpay-india edge tests passed");
